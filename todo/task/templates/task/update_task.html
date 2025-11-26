@@ -49,8 +49,8 @@
         <form method="post" action="">
             {% csrf_token %}
             {{ form.title }}
-            <p class="item-row">COMPLETO: {{ form.complete }}</p>
-            <input type="submit" value="Concluído" name="Update Task" class="btn btn-info">
+            <p class="item-row">COMPLETED: {{ form.complete }}</p>
+            <input type="submit" value="Confirm" name="Update Task" class="btn btn-info">
         </form>
     </div>
 </body>

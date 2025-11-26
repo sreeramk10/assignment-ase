@@ -54,21 +54,23 @@
 	<form method="POST" action="/">
 		{% csrf_token %}
 		{{ form.title }}
-		<input class="btn btn-info" type="submit" value="Adicione" name="Create Task">
+		<input class="btn btn-info" type="submit" value="Add" name="Create Task">
 	</form>
 
 	<div class="todo-list">
 
 	{% for task in tasks %}
 		<div class="item-row">
-			<a class="btn btn-sm btn-info" href="{% url 'task:update_task' task.id %}">Atualizar</a>
-			<a class="btn btn-sm btn-danger" href="{% url 'task:delete_task' task.id %}">Remover</a>
+			
 
 			{% if task.complete == True %}
 			<strike>{{ task }}</strike>
 			{% else %}
 			<span>{{ task }}</span>
 			{% endif %}
+
+				<a class="btn btn-sm btn-info" href="{% url 'task:update_task' task.id %}">Update</a>
+				<a class="btn btn-sm btn-danger" href="{% url 'task:delete_task' task.id %}">Remove</a>
 		</div>
 	{% endfor %}
 	</div>
